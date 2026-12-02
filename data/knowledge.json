@@ -1,0 +1,137 @@
+{
+ "fields": [
+  "Beginner explanation",
+  "Real-world example",
+  "Warning signs",
+  "Prevention",
+  "If attacked"
+ ],
+ "topics": {
+  "Phishing": [
+   "Fake messages that trick you into revealing logins or paying.",
+   "A fake \"KYC update\" SMS from your bank.",
+   "Urgency, odd domains, generic greetings.",
+   "Type the site yourself; use MFA.",
+   "Change password, enable MFA, report."
+  ],
+  "Social Engineering": [
+   "Manipulating people instead of hacking systems.",
+   "\"CEO\" asking staff for gift cards.",
+   "Pressure, secrecy, authority claims.",
+   "Verify by a second channel.",
+   "Report to IT/bank and change credentials."
+  ],
+  "Malware": [
+   "Software designed to harm or spy.",
+   "Cracked apps carrying trojans.",
+   "Slow device, unknown apps, pop-ups.",
+   "Update, trusted stores, antivirus.",
+   "Disconnect, scan, restore from backup."
+  ],
+  "Ransomware": [
+   "Malware that locks files for money.",
+   "A hospital with encrypted records.",
+   "Odd file extensions, ransom note.",
+   "Offline backups, patching.",
+   "Isolate device, do not pay blindly, seek help."
+  ],
+  "Identity Theft": [
+   "Someone uses your identity for fraud.",
+   "Loan opened with your documents.",
+   "Unknown accounts or credit alerts.",
+   "Limit sharing documents; monitor credit.",
+   "Report, freeze accounts, file complaint."
+  ],
+  "Password Security": [
+   "Strong, unique passwords stop account takeovers.",
+   "Credential stuffing across sites.",
+   "Reused/short passwords.",
+   "Password manager + MFA.",
+   "Reset reused passwords everywhere."
+  ],
+  "Zero-Day Vulnerabilities": [
+   "Flaws unknown to the vendor.",
+   "Unpatched browser exploited before a fix.",
+   "Unusual crashes after visiting pages.",
+   "Auto-update, reduce attack surface.",
+   "Update immediately, follow vendor advice."
+  ],
+  "Data Breaches": [
+   "Private data exposed after an organization is hacked.",
+   "Leaked emails and hashed passwords.",
+   "Breach notices, spam spikes.",
+   "Unique passwords; check haveibeenpwned.com.",
+   "Change passwords, watch for phishing."
+  ],
+  "OSINT": [
+   "Info gathered from public sources.",
+   "Attackers reading your public posts to craft scams.",
+   "Oversharing of birthday, job, location.",
+   "Tighten privacy settings.",
+   "Remove posts, review exposure."
+  ],
+  "Network Security": [
+   "Protecting data in transit and devices on a network.",
+   "Fake public Wi-Fi.",
+   "Unknown hotspots, certificate warnings.",
+   "Use WPA3, VPN on public Wi-Fi.",
+   "Disconnect, change passwords."
+  ],
+  "Cloud Security": [
+   "Protecting data stored online.",
+   "Public storage bucket exposed.",
+   "Unexpected sharing links.",
+   "Least privilege, MFA, audit logs.",
+   "Revoke access, rotate keys."
+  ],
+  "AI Security": [
+   "Risks of AI misuse and attacks on AI.",
+   "AI-written convincing phishing.",
+   "Perfect-looking but unverifiable requests.",
+   "Verify source, never paste secrets into AI tools.",
+   "Report and rotate leaked secrets."
+  ],
+  "Deepfake Scams": [
+   "AI-faked voice/video of someone you know.",
+   "Cloned voice asks for emergency money.",
+   "Odd blinking, urgency, secrecy.",
+   "Agree a family code word; call back.",
+   "Stop payment, report to bank."
+  ],
+  "QR Code Attacks": [
+   "Malicious QR codes redirecting to fraud.",
+   "Sticker QR on parking meters.",
+   "Tampered stickers, unexpected payment prompts.",
+   "Check URL preview; scan only trusted codes.",
+   "Do not enter details; report."
+  ],
+  "AI Risks in Cybersecurity": [
+   "Using AI for defence helps, but AI itself brings risks: hard-to-explain decisions, over-trust, bias, privacy and attacks on the models.",
+   "An analyst ignores a manual check because \"the AI said it is safe\", and a threat slips through.",
+   "Unexplained scores, no human review, models trained on unvetted data, sensitive data pasted into cloud AI tools.",
+   "Keep a human in the loop, prefer tools that show their reasons, minimise sensitive data sent to AI services, audit regularly.",
+   "Pause automated actions, review recent AI decisions manually, rotate any secrets that were shared with the tool."
+  ],
+  "Adversarial ML Attacks": [
+   "Tricks aimed at machine-learning systems. Researchers describe four main kinds: poisoning (tampering with training data), evasion (crafted inputs that fool the model), oracle (stealing information by probing the model) and adversarial reprogramming (making the model do an unintended job).",
+   "Research has shown that slightly modified malware samples can fool some ML malware detectors.",
+   "Sudden drop in detection accuracy, odd model outputs on crafted inputs, unexplained repeated probing of a model API.",
+   "Security by design for ML pipelines, vet training data, rate-limit and monitor model access, test against adversarial examples.",
+   "Retrain from trusted data, restrict access to the model, and compare behaviour with a known-good version."
+  ],
+  "Generative AI Threats": [
+   "Generative AI can write convincing text, voices and images, which attackers can use for more believable scams.",
+   "A perfectly written phishing email, or a cloned voice asking a relative for urgent money.",
+   "Flawless but generic wording, unusual urgency, requests to move to another channel, media that feels slightly off.",
+   "Verify requests through a second channel, agree a family code word, never paste secrets or confidential data into AI chat tools.",
+   "Stop engaging, report the message, and tell your bank if money or details were shared."
+  ],
+  "Explainable AI (XAI)": [
+   "Methods that show why an AI system reached a decision, so people can trust and check it. Common tools in security research include SHAP and LIME.",
+   "A detector that says \"high risk\" and also lists the features that drove the score, which is how CyberGuard shows its indicators.",
+   "Black-box alerts with no reasons, analysts unable to justify an AI-driven decision, no way to audit past outputs.",
+   "Prefer tools that expose evidence, log inputs and outputs, and let a human override.",
+   "Escalate unexplained alerts to a human analyst and record the decision and reasons."
+  ]
+ }
+}

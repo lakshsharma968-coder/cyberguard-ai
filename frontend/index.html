@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CYBERGUARD AI: your personal AI cybersecurity co-pilot.">
+<title>CYBERGUARD AI</title>
+<link rel="stylesheet" href="css/styles.css"></head><body>
+
+<nav id="nav"><span class="logo"><i></i>CYBERGUARD AI</span></nav>
+<main>
+<section class="sec" id="home">
+<span class="pill" style="background:rgba(34,230,196,.15);color:var(--ac)">YOUR PERSONAL AI CYBERSECURITY CO-PILOT</span>
+<h1>Think Before You Click.</h1>
+<p class="mu" style="max-width:640px;font-size:17px">AI-powered cybersecurity assistance that helps you detect threats, understand cyber risks, and respond before it's too late.</p>
+<p><button class="btn" data-go="analyzer">Analyze a Threat</button> <button class="btn ghost" data-go="sim">Try Scam Simulator</button></p>
+<div class="flow"><span class="node">User Input</span>→<span class="node">AI Analysis</span>→<span class="node">Threat Detection</span>→<span class="node">Risk Score</span>→<span class="node">Protection</span></div>
+<h2>Security Overview</h2><div class="grid" id="stats"></div>
+<div class="card" style="margin-top:12px"><h3>Skill Radar</h3><div id="dashbars"></div></div>
+</section>
+
+<section class="sec" id="analyzer"><h2>Analyze a Threat</h2>
+<div class="tabs" id="atabs"></div>
+<textarea id="ain" placeholder="Paste suspicious content here…"></textarea>
+<p><button class="btn" id="abtn">ANALYZE THREAT</button></p>
+<div class="note">Demo engine: keyword/pattern heuristics running in your browser. It is <b>not</b> real threat intelligence and never confirms a URL is malicious. Verify links with VirusTotal / Google Safe Browsing (see About).</div>
+<div id="aout"><div class="card mu">No analysis yet. Paste a message, URL or email above to generate a Cyber Threat DNA profile.</div></div></section>
+
+<section class="sec" id="assistant"><h2>AI Assistant</h2>
+<div class="card"><div class="chat" id="chat"></div>
+<div class="chips" id="chips"></div>
+<div style="display:flex;gap:8px"><input id="cin" placeholder="Describe your situation…"><button class="btn" id="csend">Send</button></div></div></section>
+
+<section class="sec" id="incident"><h2>Incident Analyst</h2>
+<div class="card"><span class="pill" style="background:rgba(77,141,255,.2);color:var(--ac2)">NIST SP 800-61 STYLE</span>
+<p class="mu">Describe what you are seeing in plain language. You get a structured incident report: likely type, evidence, possible attack scenario, response by lifecycle phase, and prevention.</p>
+<textarea id="iin" placeholder="e.g. A computer is locked and a screen asks for payment in cryptocurrency to release it…"></textarea>
+<div class="chips" id="ichips"></div>
+<p><button class="btn" id="ibtn">ANALYZE INCIDENT</button></p>
+<div class="note">Rule-based demo: it matches symptom patterns and never names a CVE or attacker it cannot support. Several incident types look alike, so treat the result as a starting point and confirm with logs or a professional.</div></div>
+<div id="iout" style="margin-top:12px"></div>
+<details class="card" style="margin-top:12px"><summary>Backend prompt template (for the future LLM integration)</summary><p class="mu">Use this as the system prompt when you connect Gemini/Claude via <code>POST /api/incident</code>. Compared with "you do not hallucinate", it grounds the model in supplied context and forbids made-up identifiers.</p><pre id="ptpl" style="white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,monospace;margin:0"></pre></details></section>
+<section class="sec" id="cve"><h2>CVE Vulnerability Database</h2>
+<div class="card"><span class="pill" style="background:rgba(77,141,255,.2);color:var(--ac2)">LOCAL DATASET</span>
+<p class="mu" id="cvmeta"></p>
+<div class="row"><input id="cvq" placeholder="Search by CVE ID or keyword (e.g. sendmail, buffer overflow, CVE-1999-0095)…"><select id="cvc"></select></div>
+<p class="note">Reference data loaded from your <code>real_cve_data.json</code> (ID + description only). It has no CVSS score or dates, so none are shown. For current severity and patches always check the official NVD entry.</p></div>
+<div id="cvlist" style="margin-top:10px"></div><div id="cvpg" class="row"></div><div id="cvdet"></div></section>
+<section class="sec" id="sim"><h2>Scam Scenario Simulator</h2><div id="simbody"></div></section>
+<section class="sec" id="profile"><h2>Personal Cyber Risk Profile</h2><div id="pbody"></div>
+<div class="card" id="breach" style="margin-top:12px"><h3>Breach Check</h3>
+<p class="mu">Check whether a password has appeared in known breaches (Have I Been Pwned). Your password is hashed in your browser and only the first 5 characters of the hash are sent (k-anonymity). It is never sent or stored in full.</p>
+<div class="row"><input id="pwin" type="password" placeholder="Enter a password to check…" autocomplete="off"><button class="btn" id="pwbtn">Check password</button></div><p id="pwout" class="mu"></p>
+<div id="emailrow" style="display:none"><p class="mu">Email breach lookup (needs an HIBP API key on the backend):</p><div class="row"><input id="emin" type="email" placeholder="you@example.com" autocomplete="off"><button class="btn ghost" id="embtn">Check email</button></div><p id="emout" class="mu"></p></div></div></section>
+<section class="sec" id="hub"><h2>Cybersecurity Knowledge Hub</h2><div class="grid" id="hubgrid"></div><div id="hubdet"></div></section>
+
+<section class="sec" id="intel"><h2>Threat Intelligence</h2>
+<div class="card"><span class="pill" style="background:rgba(255,159,67,.2);color:var(--o)">NOT CONNECTED</span>
+<p class="mu">No live feed is connected, so nothing is shown as real news. Panels below are placeholders for a future FastAPI endpoint (e.g. <code>GET /api/intel/latest</code>) backed by CISA KEV, NVD, or a news API.</p></div>
+<div class="grid" style="margin-top:12px" id="intelgrid"></div></section>
+
+<section class="sec" id="about"><h2>About Project</h2><div class="grid">
+<div class="card"><h3>Problem</h3><p class="mu">People increasingly face sophisticated cyber scams but lack cybersecurity knowledge.</p></div>
+<div class="card"><h3>Existing Gap</h3><p class="mu">Traditional tools output technical data ordinary users cannot understand.</p></div>
+<div class="card"><h3>Innovation</h3><p class="mu">AI conversation + Threat analysis + Cyber Threat DNA + Scam simulation + Risk scoring + Incident response in one platform.</p></div></div>
+<div class="card" style="margin-top:12px"><h3>Architecture</h3><p class="mu">Frontend: this file (modules: <code>engine</code>, <code>api</code>, <code>ui</code>). Backend: FastAPI <code>POST /api/analyze</code>, <code>POST /api/chat</code>. DB: MongoDB/MySQL for scores. Integrations: VirusTotal, Google Safe Browsing, Have I Been Pwned.</p>
+<p class="mu">Data: the CVE Database page uses a local dataset (<code>real_cve_data.json</code>, id + description). To go live, point <code>CVEAPI</code> at a FastAPI route that queries NVD.</p><p class="mu">Scope: defensive only. No malware, credential theft, phishing-campaign or exploitation guidance.</p></div>
+<div class="card" style="margin-top:12px"><h3>Research foundations</h3>
+<ul class="mu"><li><b>Explainable:</b> every score lists the indicators behind it, addressing the "lack of transparency" risk of AI in security.</li>
+<li><b>Human in the loop:</b> advice only, never automatic actions, to avoid over-reliance on AI.</li>
+<li><b>Grounded:</b> CVEs come only from the loaded dataset, otherwise the app says "not in dataset". No illustrative CVE numbers.</li>
+<li><b>Privacy:</b> analysis runs in your browser. Do not paste sensitive data into cloud AI tools when you connect an LLM.</li>
+<li><b>Standards:</b> the Incident Analyst follows the NIST SP 800-61 lifecycle.</li></ul>
+<p class="mu">Inspired by two Kaggle notebooks: "Google Gemini AI Cyber Security Analyst" (CRSK) and "Swords and Shields: State of Cybersecurity AI in 2022-2023" (George Vyshnya). The second is a 2022-23 snapshot, so treat its details as dated.</p></div></section>
+</main>
+<noscript><p class="fatal">CYBERGUARD AI needs JavaScript.</p></noscript>
+<script src="js/config.js"></script>
+<script src="js/util.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/api.js"></script>
+<script src="js/cve.js"></script>
+<script src="js/incident.js"></script>
+<script src="js/app.js"></script>
+</body></html>

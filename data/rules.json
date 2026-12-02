@@ -1,0 +1,54 @@
+{
+ "_comment": "Generic scam/phishing indicator rules used by the Threat Analyzer. weight = risk points; key = short id used by the scoring logic.",
+ "rules": [
+  {
+   "label": "Urgency language",
+   "pattern": "urgent|immediately|today|within \\d+|blocked|suspend|last chance|expires?|act now",
+   "flags": "i",
+   "weight": 15,
+   "key": "urgency"
+  },
+  {
+   "label": "Credential / OTP request",
+   "pattern": "password|otp|pin\\b|cvv|verify|login|kyc|passcode|credentials",
+   "flags": "i",
+   "weight": 22,
+   "key": "cred"
+  },
+  {
+   "label": "Link present",
+   "pattern": "https?:\\/\\/|www\\.|bit\\.ly|tinyurl|\\.xyz|\\.top|\\.click|click (this |the |on )?link|\\bclick here\\b",
+   "flags": "i",
+   "weight": 15,
+   "key": "url"
+  },
+  {
+   "label": "Impersonation of brand/authority",
+   "pattern": "sbi|hdfc|icici|paytm|amazon|bank|support team|customer care|police|income tax|ceo|hr team|google|microsoft",
+   "flags": "i",
+   "weight": 14,
+   "key": "imp"
+  },
+  {
+   "label": "Financial context",
+   "pattern": "payment|upi|refund|account|transfer|loan|invest|₹|rs\\.?\\s?\\d|\\$|returns|prize|lottery|fee",
+   "flags": "i",
+   "weight": 15,
+   "key": "fin"
+  },
+  {
+   "label": "Too-good-to-be-true offer",
+   "pattern": "guaranteed|double your|work from home|earn \\d|no interview|selected without|registration fee|prize|lottery",
+   "flags": "i",
+   "weight": 12,
+   "key": "lure"
+  },
+  {
+   "label": "Secrecy / pressure to bypass checks",
+   "pattern": "don'?t tell|keep (this )?secret|do not share with|remote access|anydesk|teamviewer",
+   "flags": "i",
+   "weight": 12,
+   "key": "secret"
+  }
+ ]
+}

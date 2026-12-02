@@ -1,0 +1,8 @@
+# NOTE: not tested in the authoring environment.
+services:
+  cyberguard:
+    build: .
+    ports: ["8000:8000"]
+    env_file:
+      - path: backend/.env
+        required: false

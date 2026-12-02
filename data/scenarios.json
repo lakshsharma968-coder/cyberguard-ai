@@ -1,0 +1,153 @@
+{
+ "categories": [
+  "Password Safety",
+  "Phishing Awareness",
+  "Social Engineering Awareness",
+  "Privacy Awareness",
+  "Payment Safety",
+  "Device Security",
+  "Online Behavior"
+ ],
+ "scenarios": [
+  {
+   "name": "Fake Job/Internship",
+   "situation": "You get a WhatsApp offer: \"Selected for a remote internship, ₹2,000 registration fee to confirm your seat today.\"",
+   "options": [
+    "Pay the fee to secure the seat",
+    "Research the company and email HR on its official site",
+    "Send your Aadhaar copy first"
+   ],
+   "correct": 1,
+   "why": "Genuine employers do not charge to hire you.",
+   "attacker_goal": "Collect fees and personal documents.",
+   "lesson": "Verify through channels you find yourself.",
+   "category": "Social Engineering Awareness"
+  },
+  {
+   "name": "UPI/Payment Scam",
+   "situation": "A buyer says \"I sent money by mistake\" and asks you to accept a UPI collect request to get it back.",
+   "options": [
+    "Approve the request",
+    "Decline; check your bank app for actual credit",
+    "Share your UPI PIN to receive"
+   ],
+   "correct": 1,
+   "why": "You never need a PIN to receive money. A collect request takes money out.",
+   "attacker_goal": "Trick you into approving a debit.",
+   "lesson": "PIN = paying, never receiving.",
+   "category": "Payment Safety"
+  },
+  {
+   "name": "Phishing Email",
+   "situation": "Email: \"Your mailbox is full. Log in at mail-verify-support.xyz to keep your account.\"",
+   "options": [
+    "Click and log in quickly",
+    "Open your mail provider directly and check",
+    "Reply asking for details"
+   ],
+   "correct": 1,
+   "why": "Unknown domains imitate login pages.",
+   "attacker_goal": "Harvest your credentials.",
+   "lesson": "Navigate yourself; never use the link.",
+   "category": "Phishing Awareness"
+  },
+  {
+   "name": "OTP Scam",
+   "situation": "Caller: \"I am from your bank. Share the OTP to stop a fraudulent transaction.\"",
+   "options": [
+    "Share the OTP to stay safe",
+    "Hang up and call the number on your card",
+    "Share only the last 3 digits"
+   ],
+   "correct": 1,
+   "why": "Banks never ask for OTPs.",
+   "attacker_goal": "Authorize a transaction using your OTP.",
+   "lesson": "OTP is never shared.",
+   "category": "Payment Safety"
+  },
+  {
+   "name": "Fake Customer Support",
+   "situation": "A search result \"Bank Helpline\" tells you to install a screen-sharing app to resolve your issue.",
+   "options": [
+    "Install it and follow steps",
+    "Refuse and use the official app/number",
+    "Share your screen but not PIN"
+   ],
+   "correct": 1,
+   "why": "Screen sharing exposes OTPs and banking apps.",
+   "attacker_goal": "Remote control of your device.",
+   "lesson": "Use official contacts only.",
+   "category": "Device Security"
+  },
+  {
+   "name": "Social Media Hack",
+   "situation": "A friend DMs \"Is this you in this video?\" with a link and a login prompt.",
+   "options": [
+    "Log in to view",
+    "Message your friend via another channel",
+    "Forward it to others"
+   ],
+   "correct": 1,
+   "why": "The friend's account may be compromised.",
+   "attacker_goal": "Steal more accounts via trust.",
+   "lesson": "Confirm out-of-band.",
+   "category": "Online Behavior"
+  },
+  {
+   "name": "Fake Delivery",
+   "situation": "SMS: \"Parcel held. Pay ₹5 re-delivery fee at short-link.top.\"",
+   "options": [
+    "Pay the small fee",
+    "Check the courier app with your tracking ID",
+    "Reply STOP"
+   ],
+   "correct": 1,
+   "why": "Small fees capture card details.",
+   "attacker_goal": "Steal card data.",
+   "lesson": "Track via official apps.",
+   "category": "Phishing Awareness"
+  },
+  {
+   "name": "Investment Scam",
+   "situation": "A Telegram group promises \"guaranteed 30% weekly returns\" and shows screenshots of profits.",
+   "options": [
+    "Invest a small amount to test",
+    "Ignore and report the group",
+    "Invite friends for a bonus"
+   ],
+   "correct": 1,
+   "why": "Guaranteed returns do not exist; screenshots are easily faked.",
+   "attacker_goal": "Build trust, then take larger deposits.",
+   "lesson": "Check SEBI/regulator registration.",
+   "category": "Payment Safety"
+  },
+  {
+   "name": "QR Code Scam",
+   "situation": "A stranger buying your item asks you to scan their QR code to receive payment.",
+   "options": [
+    "Scan and enter PIN",
+    "Refuse; QR scanning is for paying only",
+    "Scan but skip PIN"
+   ],
+   "correct": 1,
+   "why": "Scanning a QR can start a payment.",
+   "attacker_goal": "Make you pay.",
+   "lesson": "Receiving money needs no scan.",
+   "category": "Payment Safety"
+  },
+  {
+   "name": "Romance Scam",
+   "situation": "An online match you never met asks for urgent money for a hospital emergency.",
+   "options": [
+    "Send a little to help",
+    "Stop sending money and tell a trusted person",
+    "Share your bank details"
+   ],
+   "correct": 1,
+   "why": "Urgent money requests from unmet contacts are classic.",
+   "attacker_goal": "Exploit emotions for money.",
+   "lesson": "Never send money to people you have not met.",
+   "category": "Privacy Awareness"
+  }
+ ]
+}

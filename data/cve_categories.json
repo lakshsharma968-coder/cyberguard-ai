@@ -1,0 +1,47 @@
+{
+ "_comment": "Simple keyword classification of CVE descriptions. NOT an official taxonomy.",
+ "categories": [
+  {
+   "name": "Remote code execution",
+   "pattern": "execute (arbitrary )?(code|commands)|remote (code|command)|code execution",
+   "flags": "i",
+   "explain": "An attacker can make your computer or server run commands they choose."
+  },
+  {
+   "name": "Privilege escalation",
+   "pattern": "privilege|gain root|as root|administrator",
+   "flags": "i",
+   "explain": "A low-level user or program can gain admin/root power it should not have."
+  },
+  {
+   "name": "Buffer overflow",
+   "pattern": "buffer overflow|overflow",
+   "flags": "i",
+   "explain": "A program writes more data than it has room for, which can crash it or let attackers take control."
+  },
+  {
+   "name": "Denial of service",
+   "pattern": "denial of service|crash|hang|infinite loop",
+   "flags": "i",
+   "explain": "An attacker can make the service stop working for legitimate users."
+  },
+  {
+   "name": "Authentication bypass",
+   "pattern": "bypass|without authentic|authentication",
+   "flags": "i",
+   "explain": "An attacker can get in without proper login checks."
+  },
+  {
+   "name": "Information disclosure",
+   "pattern": "disclos|obtain sensitive|read (arbitrary )?files|information leak",
+   "flags": "i",
+   "explain": "Private information can be seen by someone who should not see it."
+  },
+  {
+   "name": "Path traversal",
+   "pattern": "directory traversal|path traversal|\\.\\.\\/",
+   "flags": "i",
+   "explain": "An attacker can reach files outside the folder meant to be accessible."
+  }
+ ]
+}

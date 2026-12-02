@@ -1,0 +1,677 @@
+{
+ "_comment": "Incident playbooks following the NIST SP 800-61 lifecycle. Pattern-based; defensive guidance only.",
+ "phases": [
+  [
+   "prep",
+   "Preparation"
+  ],
+  [
+   "detect",
+   "Detection & Analysis"
+  ],
+  [
+   "contain",
+   "Containment"
+  ],
+  [
+   "erad",
+   "Eradication"
+  ],
+  [
+   "recov",
+   "Recovery"
+  ],
+  [
+   "post",
+   "Post-incident activity"
+  ]
+ ],
+ "refs": {
+  "nist": {
+   "title": "NIST SP 800-61, Computer Security Incident Handling Guide",
+   "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+  },
+  "attack": {
+   "title": "MITRE ATT&CK",
+   "url": "https://attack.mitre.org/"
+  },
+  "kev": {
+   "title": "CISA Known Exploited Vulnerabilities Catalog",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  },
+  "nvd": {
+   "title": "National Vulnerability Database",
+   "url": "https://nvd.nist.gov/"
+  },
+  "cert": {
+   "title": "CERT-In (India)",
+   "url": "https://www.cert-in.org.in/"
+  },
+  "cyber": {
+   "title": "National Cyber Crime Reporting Portal (India)",
+   "url": "https://cybercrime.gov.in/"
+  },
+  "nmr": {
+   "title": "No More Ransom (free decryptors)",
+   "url": "https://www.nomoreransom.org/"
+  }
+ },
+ "incidents": [
+  {
+   "id": "ransom",
+   "name": "Ransomware",
+   "patterns": [
+    {
+     "label": "Ransom or payment demand",
+     "pattern": "ransom|pay(ment)?\\b.{0,30}(unlock|release|decrypt|restore)|demand(s|ing)? payment",
+     "flags": "i"
+    },
+    {
+     "label": "Cryptocurrency payment",
+     "pattern": "crypto ?currency|bitcoin|monero|\\bbtc\\b",
+     "flags": "i"
+    },
+    {
+     "label": "Locked screen or files",
+     "pattern": "locked|encrypt|inaccessible|unreadable|can'?t open (my )?files|\\.locked|\\.encrypted",
+     "flags": "i"
+    },
+    {
+     "label": "Ransom note",
+     "pattern": "ransom note|how to (recover|decrypt)",
+     "flags": "i"
+    }
+   ],
+   "summary": "The symptoms match ransomware: malware that locks a device or encrypts files and demands payment, usually in cryptocurrency.",
+   "simple": "Criminals have locked your files or computer and want money to unlock them. Disconnect it from the network and do not rush to pay; get help first.",
+   "ask": [
+    "Is it one device, or also shared drives and other PCs?",
+    "What does the note say, and what do the file names or extensions look like?",
+    "Do you have recent offline backups?"
+   ],
+   "vectors": [
+    "Phishing email with a malicious attachment or link",
+    "Exposed or weakly protected remote access (for example RDP or VPN without MFA)",
+    "Unpatched software with a known vulnerability",
+    "Cracked software or untrusted downloads",
+    "Infected removable media"
+   ],
+   "attacker": "Most often financially motivated criminals, frequently using ransomware-as-a-service kits. This is a guess from the pattern, not attribution; only forensic evidence can identify an actor.",
+   "prevent": [
+    "Keep offline or immutable backups and test restores",
+    "Patch operating systems and apps promptly",
+    "Require MFA and restrict remote-access services",
+    "Filter email and train users to spot phishing",
+    "Use least-privilege accounts and endpoint protection"
+   ],
+   "nist": {
+    "prep": [
+     "Maintain tested backups and an incident response plan with a contact list",
+     "Decide in advance who talks to law enforcement and legal counsel"
+    ],
+    "detect": [
+     "Photograph the note; record the time, affected devices and file extensions",
+     "Check whether shared drives and other devices are affected",
+     "Preserve logs; avoid wiping anything yet"
+    ],
+    "contain": [
+     "Disconnect affected devices from the network (unplug the cable or disable Wi-Fi)",
+     "Cut access to shared drives and suspend affected accounts",
+     "Change passwords from a known-clean device"
+    ],
+    "erad": [
+     "Rebuild or reimage affected systems instead of trusting a scan alone",
+     "Find and close the entry point (patch, disable the exposed service, reset credentials)"
+    ],
+    "recov": [
+     "Restore from backups that predate the infection, after verifying they are clean",
+     "Check nomoreransom.org for a decryptor first; paying does not guarantee you get your data back"
+    ],
+    "post": [
+     "Hold a lessons-learned review and fix the root cause",
+     "Report it (cybercrime.gov.in or 1930 in India); organizations should check their CERT-In reporting duties"
+    ]
+   },
+   "cve_category": null,
+   "cve_note": "No specific CVE can be named from these symptoms. Ransomware often enters through unpatched software, so compare the software you run against the CISA KEV catalog.",
+   "refs": [
+    "nist",
+    "attack",
+    "kev",
+    "nmr",
+    "cert",
+    "cyber"
+   ]
+  },
+  {
+   "id": "ddos",
+   "name": "Denial of Service (DoS / DDoS)",
+   "patterns": [
+    {
+     "label": "Server unresponsive",
+     "pattern": "unresponsive|not responding|timeouts?|timing out|(site|server|website) (is )?(down|slow)",
+     "flags": "i"
+    },
+    {
+     "label": "Abnormally high traffic",
+     "pattern": "(high|heavy|huge|massive|abnormal).{0,15}(network )?(traffic|requests|bandwidth)|traffic (spike|surge)|spike in|traffic (is |was |looks )?(very |extremely |abnormally )?(high|heavy)",
+     "flags": "i"
+    },
+    {
+     "label": "Resource exhaustion",
+     "pattern": "(resources?|cpu|memory|bandwidth|connections?).{0,25}(depleted|exhaust|maxed|100 ?%|saturat)|depleted",
+     "flags": "i"
+    },
+    {
+     "label": "Flood pattern",
+     "pattern": "flood|\\bsyn\\b|\\budp\\b|many (requests|connections)|from many (ips|sources)",
+     "flags": "i"
+    }
+   ],
+   "summary": "The symptoms match a denial-of-service condition: a service made unavailable by overwhelming traffic or resources. A legitimate surge or a misconfiguration can look identical, so rule those out first.",
+   "simple": "Your server is swamped, like thousands of people crowding one shop door so real customers cannot get in. First check it is not just an unusually busy day.",
+   "ask": [
+    "Does the traffic come from many different IPs or only a few?",
+    "Is it hitting one URL or port (login, search) or everything?",
+    "Did a campaign, deployment or config change happen just before?"
+   ],
+   "vectors": [
+    "Volumetric flood that saturates bandwidth",
+    "Protocol attack such as a SYN flood exhausting connection tables",
+    "Application-layer flood of requests to expensive pages",
+    "Sometimes used as a distraction while another intrusion happens"
+   ],
+   "attacker": "Could be extortionists, hacktivists, a competitor or an individual, or there may be no attacker at all (a legitimate surge). Traffic evidence rarely identifies the person behind it.",
+   "prevent": [
+    "Put a CDN and/or DDoS-protection service in front of public sites",
+    "Apply rate limiting and a web application firewall",
+    "Plan capacity and autoscaling; keep a baseline of normal traffic",
+    "Agree an escalation path with your ISP or hosting provider",
+    "Prepare a runbook and monitoring alerts"
+   ],
+   "nist": {
+    "prep": [
+     "Document normal traffic baselines",
+     "Pre-arrange contacts at your ISP, host or CDN"
+    ],
+    "detect": [
+     "Compare current traffic with the baseline",
+     "Check logs for source spread, request patterns and targeted endpoints",
+     "Rule out a legitimate surge, a failing dependency or a misconfiguration"
+    ],
+    "contain": [
+     "Ask your ISP, host or CDN to filter upstream",
+     "Enable rate limits and WAF rules; add capacity if you can",
+     "Avoid simply unplugging the server; blackholing an IP is a last resort because it completes the outage for that address"
+    ],
+    "erad": [
+     "A pure flood leaves nothing on the server to remove",
+     "Check for a simultaneous intrusion (malware, new accounts, changed files)"
+    ],
+    "recov": [
+     "Restore normal routing gradually and keep monitoring",
+     "Confirm services and data are intact"
+    ],
+    "post": [
+     "Review what worked, tune thresholds and update the runbook",
+     "Report to your provider; organizations in India should consider CERT-In"
+    ]
+   },
+   "cve_category": "Denial of service",
+   "cve_note": "Floods are mostly volume-based and not tied to a CVE. The examples below are a different thing: historical flaws where a single crafted input could crash a service.",
+   "refs": [
+    "nist",
+    "attack",
+    "kev",
+    "cert"
+   ]
+  },
+  {
+   "id": "bsod",
+   "name": "System crash / Blue Screen (likely non-malicious)",
+   "patterns": [
+    {
+     "label": "Blue screen or stop code",
+     "pattern": "blue ?screen|bsod|stop code|bug ?check|kernel panic",
+     "flags": "i"
+    },
+    {
+     "label": "Crash or reboot loop",
+     "pattern": "keeps? (rebooting|restarting|crashing)|reboot loop|crash(es|ing)? (on|at|during) (boot|start)",
+     "flags": "i"
+    }
+   ],
+   "summary": "A blue screen is usually a driver, hardware or operating-system fault, not an attack. Treat it as a security incident only if other warning signs appear.",
+   "simple": "Your computer hit an error and stopped to protect itself. This is usually a faulty driver or hardware, not hackers.",
+   "ask": [
+    "What stop code is shown on the screen?",
+    "Did it start after an update, a new driver or new hardware?",
+    "Any signs of compromise: unknown programs, a ransom note, strange network activity?"
+   ],
+   "vectors": [
+    "Faulty or incompatible driver",
+    "Failing RAM or disk",
+    "Corrupt system files or a bad update",
+    "Rarely: malware or a malicious driver"
+   ],
+   "attacker": "No attacker is implied by these symptoms alone.",
+   "prevent": [
+    "Keep the OS and drivers updated from official sources",
+    "Back up regularly",
+    "Monitor disk and memory health",
+    "Avoid cracked software and untrusted drivers"
+   ],
+   "nist": {
+    "prep": [
+     "Keep backups and a recovery drive"
+    ],
+    "detect": [
+     "Write down the stop code and any file named on the screen",
+     "Note what changed just before (update, driver, hardware)",
+     "Look for security signs: unknown software, unusual outbound traffic, disabled security tools"
+    ],
+    "contain": [
+     "If compromise is suspected, disconnect from the network before using the device further"
+    ],
+    "erad": [
+     "Boot into Safe Mode and roll back the recent driver or update",
+     "Run memory and disk checks and the built-in system file checker"
+    ],
+    "recov": [
+     "Restore from backup or repair/reinstall the OS if faults persist",
+     "Replace failing hardware"
+    ],
+    "post": [
+     "Record the cause and fix; enable automatic updates from official sources"
+    ]
+   },
+   "cve_category": null,
+   "cve_note": "No CVE is implied by a blue screen alone.",
+   "refs": [
+    "nist"
+   ]
+  },
+  {
+   "id": "phish",
+   "name": "Credential phishing (you may have given details away)",
+   "patterns": [
+    {
+     "label": "Clicked a suspicious link",
+     "pattern": "clicked|opened (the )?(link|attachment)|tapped (the )?link",
+     "flags": "i"
+    },
+    {
+     "label": "Entered credentials",
+     "pattern": "entered (my )?(password|credentials|details|otp|card)|typed (my )?password|logged in (on|to)|filled (in|out)",
+     "flags": "i"
+    },
+    {
+     "label": "Fake login or KYC page",
+     "pattern": "fake (login|page|website)|\\bkyc\\b|verify (your )?account",
+     "flags": "i"
+    }
+   ],
+   "summary": "You may have fallen for credential phishing: a fake page or message that collects logins, OTPs or card details.",
+   "simple": "You may have given your login to a fake page. Change that password right away from a safe device and turn on two-step login.",
+   "ask": [
+    "Which account or site did you enter details on?",
+    "Did you enter an OTP or card number, or only a password?",
+    "Do you reuse that password elsewhere?"
+   ],
+   "vectors": [
+    "Phishing email, SMS or chat message",
+    "Look-alike domain imitating a bank or service",
+    "QR code leading to a fake page"
+   ],
+   "attacker": "Typically financially motivated scammers or credential-harvesting groups. Pattern-based only.",
+   "prevent": [
+    "Type site addresses yourself or use official apps",
+    "Use a password manager (it will not autofill on look-alike domains)",
+    "Enable MFA, preferably app- or key-based",
+    "Never share OTPs"
+   ],
+   "nist": {
+    "prep": [
+     "Enable MFA and keep recovery options current"
+    ],
+    "detect": [
+     "Note the time, link, page and exactly what you entered",
+     "Check the account sign-in history for unknown devices or locations"
+    ],
+    "contain": [
+     "Change the password from a clean device, then anywhere it was reused",
+     "Sign out all other sessions; revoke unknown apps and devices",
+     "If card or bank details were entered, call the bank on the number printed on your card"
+    ],
+    "erad": [
+     "Check mailbox rules, forwarding and recovery email/phone for tampering",
+     "Scan the device if you opened an attachment"
+    ],
+    "recov": [
+     "Watch statements and account activity for several weeks",
+     "Re-enable MFA if the attacker removed it"
+    ],
+    "post": [
+     "Report the message or page and the incident (cybercrime.gov.in or 1930 in India)",
+     "Warn contacts if the account sent messages"
+    ]
+   },
+   "cve_category": null,
+   "cve_note": "Phishing targets people, not software flaws, so no CVE applies.",
+   "refs": [
+    "nist",
+    "attack",
+    "cyber",
+    "cert"
+   ]
+  },
+  {
+   "id": "malware",
+   "name": "Malware infection (adware / spyware / trojan)",
+   "patterns": [
+    {
+     "label": "Pop-ups or redirects",
+     "pattern": "pop-?ups?|redirect|homepage (changed|keeps)|new toolbar|ads everywhere",
+     "flags": "i"
+    },
+    {
+     "label": "Unknown programs",
+     "pattern": "unknown (apps?|programs?|software|process)|installed (itself|by itself)",
+     "flags": "i"
+    },
+    {
+     "label": "Security tool disabled or alerting",
+     "pattern": "antivirus.{0,20}(disabled|off|turned off|alert|detected)|defender (off|disabled)",
+     "flags": "i"
+    },
+    {
+     "label": "Slow or overheating device",
+     "pattern": "very slow|slow(ed)? down|fan (running|loud)|high cpu|battery drain",
+     "flags": "i"
+    },
+    {
+     "label": "Infection keywords",
+     "pattern": "virus|malware|trojan|spyware|keylogger|cracked|pirated",
+     "flags": "i"
+    }
+   ],
+   "summary": "Symptoms are consistent with a malware infection (adware, spyware or a trojan), though slowness alone has many harmless causes.",
+   "simple": "Something unwanted may be running on your device. Disconnect, scan with trusted security software and change important passwords from another device.",
+   "ask": [
+    "When did it start, and what did you install or open just before?",
+    "Are there programs or browser extensions you do not recognise?",
+    "Is your security software still on and updated?"
+   ],
+   "vectors": [
+    "Cracked or pirated software",
+    "Malicious attachment or download",
+    "Fake browser extension or app",
+    "Fake update prompt or malicious ad"
+   ],
+   "attacker": "Often commodity malware run for profit (ad fraud, data theft). Symptoms cannot identify who is behind it.",
+   "prevent": [
+    "Install software only from official sources",
+    "Keep the OS, browser and apps updated",
+    "Use reputable security software",
+    "Do not use cracked software",
+    "Use a standard (non-admin) account day to day"
+   ],
+   "nist": {
+    "prep": [
+     "Keep backups and know your baseline of installed software"
+    ],
+    "detect": [
+     "List recently installed programs and extensions",
+     "Run a full scan with up-to-date security software",
+     "Note any unusual network connections"
+    ],
+    "contain": [
+     "Disconnect from the network if you suspect data theft",
+     "Change important passwords from a different, clean device"
+    ],
+    "erad": [
+     "Remove unknown programs and extensions; use the security tool to clean threats",
+     "If it keeps returning, back up documents and reinstall the OS"
+    ],
+    "recov": [
+     "Restore files from a backup taken before the infection",
+     "Re-enable security features and updates"
+    ],
+    "post": [
+     "Note how it got in and close that gap",
+     "Monitor accounts for suspicious activity"
+    ]
+   },
+   "cve_category": null,
+   "cve_note": "No single CVE can be inferred from these symptoms. Keeping software updated closes most known flaws.",
+   "refs": [
+    "nist",
+    "attack",
+    "kev"
+   ]
+  },
+  {
+   "id": "ato",
+   "name": "Account takeover",
+   "patterns": [
+    {
+     "label": "Account reported hacked",
+     "pattern": "hacked|compromised|taken over|account (was )?(stolen|hijacked)",
+     "flags": "i"
+    },
+    {
+     "label": "Unknown sign-in",
+     "pattern": "unknown (login|device|sign-?in|location)|login from|new device",
+     "flags": "i"
+    },
+    {
+     "label": "Activity you did not do",
+     "pattern": "(posts?|messages?|emails?) (i|that i) (did not|didn'?t|never)|sent (messages|spam)|friends (got|received)",
+     "flags": "i"
+    },
+    {
+     "label": "Locked out",
+     "pattern": "can'?t (log ?in|access)|password (was )?(changed|reset)|locked out",
+     "flags": "i"
+    }
+   ],
+   "summary": "The symptoms match an account takeover: someone else is using, or has locked you out of, one of your accounts.",
+   "simple": "Someone else may be controlling your account. Use the official recovery page, set a new password and turn on two-step login.",
+   "ask": [
+    "Which platform is it?",
+    "Can you still log in? Is the recovery email or phone changed?",
+    "Do you reuse this password on other sites?"
+   ],
+   "vectors": [
+    "Password reused from a breached site",
+    "Phishing",
+    "Malware that steals saved logins",
+    "Weak or guessable password with no MFA"
+   ],
+   "attacker": "Commonly scammers who resell accounts or use them to trick contacts. No attribution possible from symptoms.",
+   "prevent": [
+    "Use unique passwords and a password manager",
+    "Turn on MFA",
+    "Check sign-in alerts",
+    "Use haveibeenpwned.com to see if your email appears in breaches"
+   ],
+   "nist": {
+    "prep": [
+     "Enable MFA and set up recovery options"
+    ],
+    "detect": [
+     "Check recent sign-ins, devices and changed settings",
+     "Note what the attacker did (posts, messages, purchases)"
+    ],
+    "contain": [
+     "Use the platform's account-recovery page and reset the password",
+     "Sign out all sessions and revoke unknown apps"
+    ],
+    "erad": [
+     "Remove unknown recovery emails, phones and forwarding rules",
+     "Scan your devices for malware"
+    ],
+    "recov": [
+     "Regain full access and restore any lost content via the platform",
+     "Re-secure with MFA"
+    ],
+    "post": [
+     "Warn your contacts and report to the platform",
+     "Change reused passwords elsewhere"
+    ]
+   },
+   "cve_category": "Authentication bypass",
+   "cve_note": "Takeovers are usually due to stolen credentials, not software flaws. The examples are historical authentication flaws, shown only for context.",
+   "refs": [
+    "nist",
+    "attack",
+    "cyber"
+   ]
+  },
+  {
+   "id": "leak",
+   "name": "Data leak or exposure",
+   "patterns": [
+    {
+     "label": "Data leak or breach",
+     "pattern": "leak|breach(ed)?|data (was )?(stolen|exposed)|exfiltrat",
+     "flags": "i"
+    },
+    {
+     "label": "Publicly exposed storage",
+     "pattern": "public (bucket|database|folder|link)|open (bucket|database|s3)|misconfigur",
+     "flags": "i"
+    },
+    {
+     "label": "Sensitive data involved",
+     "pattern": "customer data|personal (data|information)|\\bpii\\b|credentials (were )?(found|leaked)",
+     "flags": "i"
+    }
+   ],
+   "summary": "The description matches a data exposure or breach. The first job is to find out what data, whose data, and whether it is still exposed.",
+   "simple": "Private information may have become visible to people who should not see it. Close the access first, then work out what was exposed.",
+   "ask": [
+    "What kind of data, and about how many people?",
+    "Is it still publicly reachable?",
+    "How was it discovered, and how long was it exposed?"
+   ],
+   "vectors": [
+    "Misconfigured storage or database exposed to the internet",
+    "Compromised credentials",
+    "Insider mistake or misuse",
+    "Exploited software flaw"
+   ],
+   "attacker": "Unknown. Exposure can be accidental, so do not assume an attacker without evidence.",
+   "prevent": [
+    "Review access permissions regularly",
+    "Encrypt sensitive data",
+    "Use least privilege and MFA",
+    "Monitor for public exposure and unusual downloads"
+   ],
+   "nist": {
+    "prep": [
+     "Know where sensitive data lives and who can access it",
+     "Prepare a breach-notification plan"
+    ],
+    "detect": [
+     "Identify what data, how many people and how long it was exposed",
+     "Preserve access logs"
+    ],
+    "contain": [
+     "Remove public access immediately",
+     "Rotate any exposed credentials and keys"
+    ],
+    "erad": [
+     "Fix the misconfiguration or flaw that caused it",
+     "Check whether data was actually accessed or copied"
+    ],
+    "recov": [
+     "Restore safe access",
+     "Monitor for misuse of the exposed data"
+    ],
+    "post": [
+     "Notify affected people and regulators as required (check legal duties)",
+     "Document the cause and improve controls"
+    ]
+   },
+   "cve_category": "Information disclosure",
+   "cve_note": "A breach is not necessarily caused by a CVE. The examples are historical information-disclosure flaws, shown only for context.",
+   "refs": [
+    "nist",
+    "kev",
+    "nvd",
+    "cert"
+   ]
+  },
+  {
+   "id": "remote",
+   "name": "Remote-support scam",
+   "patterns": [
+    {
+     "label": "Remote-access tool",
+     "pattern": "anydesk|teamviewer|quick ?support|remote (access|desktop|control)|screen[- ]?shar",
+     "flags": "i"
+    },
+    {
+     "label": "Unsolicited support contact",
+     "pattern": "support (agent|call|team|executive)|helpline|customer care|called (me )?(saying|claiming)",
+     "flags": "i"
+    },
+    {
+     "label": "Payment or bank context",
+     "pattern": "refund|bank|upi|payment",
+     "flags": "i"
+    }
+   ],
+   "summary": "The pattern matches a remote-support scam: a caller gets you to install a remote-access app, then watches or controls your device and banking.",
+   "simple": "A fake \"support agent\" may be controlling your screen. Disconnect, uninstall the app and call your bank using the number on your card.",
+   "ask": [
+    "Did you install a remote-access app or share a code?",
+    "Did you open banking apps while connected?",
+    "Did you share an OTP, PIN or card details?"
+   ],
+   "vectors": [
+    "Search result or pop-up with a fake helpline",
+    "Unsolicited call claiming to be from a bank or tech company",
+    "Fake refund offer"
+   ],
+   "attacker": "Typically scam call-centre operations. No attribution possible from the description.",
+   "prevent": [
+    "Never install remote-access software for an unsolicited caller",
+    "Use only contact details from official apps or cards",
+    "Banks never need your OTP or PIN"
+   ],
+   "nist": {
+    "prep": [
+     "Teach family and staff this scam pattern"
+    ],
+    "detect": [
+     "Note which app, time and accounts were exposed"
+    ],
+    "contain": [
+     "End the session, turn off Wi-Fi, uninstall the remote tool",
+     "Call your bank on the number on your card and block cards/UPI if needed"
+    ],
+    "erad": [
+     "Run a security scan and change passwords from another device",
+     "Check for newly installed apps"
+    ],
+    "recov": [
+     "Review bank activity and recover funds through your bank",
+     "Re-secure accounts with MFA"
+    ],
+    "post": [
+     "Report it (cybercrime.gov.in or 1930 in India)",
+     "Warn others"
+    ]
+   },
+   "cve_category": null,
+   "cve_note": "This is social engineering, so no CVE applies.",
+   "refs": [
+    "nist",
+    "cyber",
+    "cert"
+   ]
+  }
+ ]
+}
