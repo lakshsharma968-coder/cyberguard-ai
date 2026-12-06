@@ -31,7 +31,7 @@ function add(t,w){const d=document.createElement('div');d.className='m '+w;d.tex
 add("Hi, I'm your CyberGuard co-pilot. Describe a suspicious message or what happened, and I'll give you steps.",'b');
 ['Is this message a scam?','Analyze this URL','I clicked a suspicious link','Someone is asking for my OTP','Is this internship offer genuine?','My social media account was hacked','How can I secure my laptop?'].forEach(q=>{const c=document.createElement('span');c.className='chip';c.textContent=q;c.onclick=()=>send(q);$('#chips').append(c)});
 async function send(t){t=t||$('#cin').value.trim();if(!t)return;$('#cin').value='';add(t,'u');const l=add('Analyzing…','b');try{l.textContent=await API.chat(t)}catch(e){l.textContent='Something went wrong. Please retry.'}}
-$('#csend').onclick=()=>send();$('#cin').onkeydown=e=>e.key==='Enter'&&send();
+$('#csend').onclick=()=>send();$('#cin').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 /* simulator */
 function simList(){$('#simbody').innerHTML='<div class=grid>'+SC.map((s,i)=>`<div class=card><h3>${s.n}</h3><p class=mu>${S.sc[i]===undefined?'Not attempted':S.sc[i]?'✓ Passed':'✗ Retry'}</p><button class=btn data-i=${i}>Start</button></div>`).join('')+'</div>';document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>play(+b.dataset.i))}
 function play(i){const s=SC[i];$('#simbody').innerHTML=`<div class=card><h3>${s.n}</h3><p>${s.s}</p><b>What would you do?</b>${s.o.map((o,k)=>`<button class=opt data-k=${k}>${o}</button>`).join('')}<div id=res></div></div>`;
